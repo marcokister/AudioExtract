@@ -1,0 +1,59 @@
+AudioExtract – Tonspur aus Videos per Drag & Drop
+=================================================
+
+INSTALLATION
+1. „AudioExtract.app“ in den Ordner „Programme“ ziehen.
+2. AudioExtract per Doppelklick starten.
+
+BEIM ERSTEN START (nur einmal nötig)
+AudioExtract ist kostenlos und nicht bei Apple registriert. macOS zeigt deshalb beim
+ersten Start eine Warnung („Apple konnte nicht überprüfen …“). So öffnest du die App trotzdem:
+
+  a) Warnung mit „Fertig“ bzw. „OK“ schließen.
+  b) Systemeinstellungen > Datenschutz & Sicherheit öffnen.
+  c) Ganz nach unten scrollen bis „Sicherheit“. Dort steht
+     „AudioExtract wurde blockiert …“ → auf „Dennoch öffnen“ klicken.
+  d) Mit Passwort oder Touch ID bestätigen und nochmals „Dennoch öffnen“ wählen.
+
+Hinweis: Der Button „Dennoch öffnen“ erscheint nur ca. eine Stunde nach dem
+Startversuch. Ab macOS 15 funktioniert der alte Trick „Rechtsklick > Öffnen“ nicht mehr.
+
+Alternative für Erfahrene (Terminal):
+  xattr -dr com.apple.quarantine /Applications/AudioExtract.app
+
+Beim ersten Video aus „Schreibtisch“, „Dokumente“ oder „Downloads“ fragt macOS
+einmalig, ob AudioExtract auf diesen Ordner zugreifen darf. Bitte mit „Erlauben“
+bestätigen, sonst kann die Audiodatei dort nicht gespeichert werden.
+
+BEDIENUNG
+• Ein kleiner roter Punkt schwebt über allen Fenstern.
+  – Video(s) auf den Punkt ziehen: Die Tonspur wird sofort als neue Datei
+    gespeichert, im selben Ordner wie das Video, mit dem Zusatz „_audio“
+    (z. B. „Urlaub.mp4“ → „Urlaub_audio.m4a“). Gibt es die Datei schon, entsteht
+    „Urlaub_audio 2.m4a“ usw. – nichts wird überschrieben.
+  – Mehrere Videos auf einmal werden nacheinander verarbeitet. Der Ring zeigt
+    den Fortschritt, danach erscheint kurz ein Häkchen.
+  – Klicken: Fenster mit der Wahl des Ausgabeformats öffnet sich.
+  – Ziehen: Punkt verschieben.  Rechtsklick: Schnellmenü.
+• Ausgabeformate:
+    M4A  – AAC, 256 kbit/s (Standard). Ist der Ton im Video schon AAC, wird er
+           ohne Qualitätsverlust 1:1 übernommen.
+    MP3  – VBR, ca. 245 kbit/s
+    WAV  – unkomprimiert, 16 Bit
+    AIFF – unkomprimiert, 16 Bit
+    FLAC – verlustfrei komprimiert, 16 Bit
+• Im Fenster regelt ein Schieber die Transparenz von Punkt und Fenster,
+  darunter schaltet ein Schalter „Beim Anmelden starten“ den Autostart.
+  Klick auf den Punkt oben links (oder Esc) klappt das Fenster wieder zu.
+• Zusätzlich gibt es ein Symbol in der Menüleiste: Videos auswählen,
+  Ausgabeformat, Punkt ein-/ausblenden, Autostart, Beenden.
+
+UNTERSTÜTZTE VIDEOS
+Alles, was macOS selbst abspielen kann: MP4, MOV, M4V (auch von iPhone,
+Kamera, Bildschirmaufnahme). MKV, WebM und AVI werden nicht unterstützt.
+Mehrkanal-Ton (z. B. 5.1) wird auf Stereo heruntergemischt.
+
+Voraussetzung: macOS 13 (Ventura) oder neuer, Apple Silicon oder Intel.
+
+MP3-Kodierung: LAME (https://lame.sourceforge.io), Lizenz LGPL.
+Quellcode von AudioExtract: MIT-Lizenz, © 2026 Marco Kister
