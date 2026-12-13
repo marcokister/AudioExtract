@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AudioExtract – Ton aus Videos per Drag &amp; Drop am Mac</title>
+<meta name="description" content="AudioExtract: kostenloser schwebender Punkt für macOS. Video drauf ziehen, die Tonspur liegt sofort als M4A, MP3, WAV, AIFF oder FLAC daneben.">
+<link rel="icon" href="images/icon.png">
+<style>
+  :root { --bg1:#1f070d; --bg2:#5c1221; --text:#fff1ee; --muted:#d6b0ad; --amber:#ff9e47; --red:#ff4540; --crimson:#d61445; --rose:#ff6185; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.12); }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; color:var(--text);
+         background:linear-gradient(150deg,var(--bg1) 0%,#360b15 45%,var(--bg2) 100%) fixed; }
+  a { color:var(--amber); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  header { padding:64px 0 24px; text-align:center; }
+  header img.icon { width:112px; height:112px; filter:drop-shadow(0 12px 30px rgba(255,69,64,.35)); }
+  h1 { font-size:56px; margin:12px 0 4px; letter-spacing:-.02em; }
+  .tag { font-size:22px; color:var(--muted); margin:0 0 28px; }
+  .btn { display:inline-block; padding:14px 28px; border-radius:14px; font-weight:600; font-size:18px; text-decoration:none; color:#fff;
+         background:linear-gradient(90deg,var(--amber),var(--red),var(--crimson)); box-shadow:0 10px 30px rgba(214,20,69,.4); }
+  .btn:hover { filter:brightness(1.08); }
+  .sub { font-size:14px; color:var(--muted); margin-top:12px; }
+  .hero { margin:40px auto 8px; display:block; width:100%; border-radius:20px; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  h2 { font-size:30px; margin:64px 0 20px; text-align:center; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px; }
+  .card h3 { margin:0 0 6px; font-size:18px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .split { display:grid; grid-template-columns:1fr 300px; gap:32px; align-items:center; }
+  .split img { width:100%; max-width:300px; border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.45); justify-self:center; }
+  ol { padding-left:22px; } ol li { margin:6px 0; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  th, td { text-align:left; padding:12px 18px; border-bottom:1px solid var(--line); font-size:15px; }
+  th { color:var(--muted); font-weight:600; } tr:last-child td { border-bottom:none; }
+  code { background:rgba(255,255,255,.1); padding:2px 6px; border-radius:6px; font-size:14px; }
+  pre { background:rgba(0,0,0,.35); border:1px solid var(--line); padding:12px 16px; border-radius:10px; overflow-x:auto; }
+  .note { border-left:3px solid var(--red); padding:4px 0 4px 14px; color:var(--muted); }
+  footer { margin:80px 0 40px; text-align:center; color:var(--muted); font-size:14px; }
+  @media (max-width:720px) { h1 { font-size:42px; } .split { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="icon" src="images/icon.png" alt="AudioExtract-Symbol">
+    <h1>AudioExtract</h1>
+    <p class="tag">Ton aus Videos per Drag &amp; Drop – Video drauf ziehen, fertig.</p>
+    <a class="btn" href="https://github.com/marcokister/AudioExtract/releases/latest/download/AudioExtract.dmg">⬇︎ Kostenlos herunterladen</a>
+    <div class="sub">macOS 13 oder neuer · Apple Silicon &amp; Intel · <a href="https://github.com/marcokister/AudioExtract/releases">alle Versionen</a> · <a href="https://github.com/marcokister/AudioExtract">Quellcode</a></div>
+    <img class="hero" src="images/hero.png" alt="Schwebender AudioExtract-Punkt und aufgeklapptes Fenster mit der Formatwahl">
+  </header>
+
+  <h2>Was AudioExtract kann</h2>
+  <div class="grid">
+    <div class="card"><h3>Schwebender Punkt</h3><p>Ein kleiner roter Punkt über allen Fenstern, auch über Vollbild-Apps. Ziehen verschiebt ihn, ein Klick öffnet die Formatwahl.</p></div>
+    <div class="card"><h3>Video drauf, Ton fertig</h3><p>Die Tonspur liegt sofort neben dem Video: <code>Urlaub.mp4</code> wird zu <code>Urlaub_audio.m4a</code>.</p></div>
+    <div class="card"><h3>Nichts wird überschrieben</h3><p>Gibt es die Datei schon, entsteht <code>Urlaub_audio 2.m4a</code>. Das Video selbst bleibt unverändert.</p></div>
+    <div class="card"><h3>Viele Videos auf einmal</h3><p>Mehrere Dateien ablegen, sie werden nacheinander verarbeitet. Der Ring zeigt den Fortschritt.</p></div>
+    <div class="card"><h3>Ohne Qualitätsverlust</h3><p>Ist der Ton im Video schon AAC, übernimmt M4A ihn 1:1. FLAC, WAV und AIFF sind verlustfrei.</p></div>
+    <div class="card"><h3>Transparenz &amp; Autostart</h3><p>Punkt und Fenster durchsichtig regeln und AudioExtract beim Anmelden automatisch starten lassen.</p></div>
+  </div>
+
+  <h2>Ausgabeformate</h2>
+  <table>
+    <tr><th>Format</th><th>Einstellung</th></tr>
+    <tr><td><b>M4A</b> (Standard)</td><td>AAC, 256 kbit/s – oder verlustfrei übernommen, wenn das Video schon AAC enthält</td></tr>
+    <tr><td><b>MP3</b></td><td>VBR, ca. 245 kbit/s</td></tr>
+    <tr><td><b>WAV</b> / <b>AIFF</b></td><td>unkomprimiert, 16 Bit</td></tr>
+    <tr><td><b>FLAC</b></td><td>verlustfrei komprimiert, 16 Bit</td></tr>
+  </table>
+  <p class="sub" style="text-align:center">Unterstützt werden MP4, MOV und M4V (z. B. von iPhone, Kamera, Bildschirmaufnahme). MKV, WebM und AVI nicht.</p>
+
+  <h2>Installation</h2>
+  <div class="split">
+    <div>
+      <ol>
+        <li><a href="https://github.com/marcokister/AudioExtract/releases/latest/download/AudioExtract.dmg">AudioExtract.dmg herunterladen</a> und öffnen.</li>
+        <li><b>AudioExtract</b> in den Ordner <b>Programme</b> ziehen und starten.</li>
+      </ol>
+      <h3>Beim ersten Start (einmalig)</h3>
+      <p class="note">AudioExtract ist kostenlos und nicht bei Apple registriert. macOS meldet deshalb beim ersten Start „Apple konnte nicht überprüfen …“.</p>
+      <ol>
+        <li>Die Meldung mit <b>Fertig</b> schließen.</li>
+        <li><b>Systemeinstellungen › Datenschutz &amp; Sicherheit</b> öffnen und nach unten zu <b>Sicherheit</b> scrollen.</li>
+        <li>Bei „AudioExtract wurde blockiert …“ auf <b>Dennoch öffnen</b> klicken und bestätigen.</li>
+      </ol>
+      <p>Seit macOS 15 funktioniert „Rechtsklick › Öffnen“ dafür nicht mehr. Alternativ im Terminal:</p>
+      <pre><code>xattr -dr com.apple.quarantine /Applications/AudioExtract.app</code></pre>
+      <p class="note">Beim ersten Video vom Schreibtisch oder aus Downloads fragt macOS einmalig, ob AudioExtract auf den Ordner zugreifen darf. Mit <b>Erlauben</b> bestätigen.</p>
+    </div>
+    <img src="images/panel.png" alt="Fenster von AudioExtract mit der Formatwahl">
+  </div>
+
+  <footer>
+    AudioExtract ist Open Source (<a href="https://github.com/marcokister/AudioExtract/blob/main/LICENSE">MIT-Lizenz</a>) · © 2026 Marco Kister ·
+    <a href="https://github.com/marcokister/AudioExtract">GitHub</a><br>
+    MP3-Kodierung mit <a href="https://lame.sourceforge.io">LAME</a> (LGPL)
+  </footer>
+</div>
+</body>
+</html>

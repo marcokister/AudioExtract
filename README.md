@@ -1,7 +1,17 @@
+<p align="center"><img src="docs/images/icon.png" width="128" alt="AudioExtract-Symbol"></p>
+
 <h1 align="center">AudioExtract</h1>
 
 <p align="center"><b>Tonspur aus Videos per Drag & Drop extrahieren, am Mac.</b><br>
 Ein kleiner roter Punkt auf dem Schreibtisch: Video drauf ziehen, fertig.</p>
+
+<p align="center">
+  <a href="https://github.com/marcokister/AudioExtract/releases/latest/download/AudioExtract.dmg"><b>⬇︎ AudioExtract herunterladen (DMG)</b></a> ·
+  <a href="https://www.marcokister.de/AudioExtract/">Webseite</a> ·
+  <a href="https://github.com/marcokister/AudioExtract/releases">Alle Versionen</a>
+</p>
+
+<p align="center"><img src="docs/images/hero.png" alt="AudioExtract: schwebender Punkt und aufgeklapptes Fenster mit der Formatwahl" width="800"></p>
 
 ## Funktionen
 
@@ -24,14 +34,24 @@ Unterstützt wird alles, was macOS selbst lesen kann: MP4, MOV, M4V. MKV, WebM u
 
 ## Installation
 
-1. `AudioExtract-<Version>.dmg` öffnen.
+1. [AudioExtract.dmg herunterladen](https://github.com/marcokister/AudioExtract/releases/latest/download/AudioExtract.dmg) und öffnen.
 2. **AudioExtract** in den Ordner **Programme** ziehen und starten.
 
-AudioExtract ist kostenlos und nicht bei Apple registriert. Beim ersten Start unter **Systemeinstellungen › Datenschutz & Sicherheit › Dennoch öffnen** erlauben, oder im Terminal:
+### Beim ersten Start (einmalig)
+
+AudioExtract ist kostenlos und nicht bei Apple registriert (kein kostenpflichtiges Entwicklerkonto). macOS zeigt deshalb beim ersten Start „Apple konnte nicht überprüfen …“.
+
+1. Die Meldung mit **Fertig** schließen.
+2. **Systemeinstellungen › Datenschutz & Sicherheit** öffnen und nach unten zum Abschnitt **Sicherheit** scrollen.
+3. Bei „AudioExtract wurde blockiert …“ auf **Dennoch öffnen** klicken und mit Passwort oder Touch ID bestätigen.
+
+Seit macOS 15 funktioniert „Rechtsklick › Öffnen“ dafür nicht mehr. Alternativ im Terminal:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/AudioExtract.app
 ```
+
+Beim ersten Video vom Schreibtisch, aus Dokumente oder Downloads fragt macOS einmalig, ob AudioExtract auf den Ordner zugreifen darf. Mit **Erlauben** bestätigen.
 
 **Voraussetzungen:** macOS 13 (Ventura) oder neuer, Apple Silicon oder Intel.
 
@@ -58,7 +78,12 @@ Ergebnis in `build/`: `AudioExtract.app` (Universal Binary, ad-hoc signiert), `A
 | `Sources/Placement.swift`, `LoginItem.swift` | Position pro Bildschirm, Autostart |
 | `Sources/AppDelegate.swift` | Fenstersteuerung, Menüleiste |
 | `Sources/TestDriver.swift` | Nur für automatisierte Tests (aktiv nur mit `AUDIOEXTRACT_TEST_DRIVER`) |
-| `Tools/` | App-Symbol, Testvideo-Erzeugung, LAME-Build |
+| `Tools/` | App-Symbol, Titelbild, Testvideo-Erzeugung, LAME-Build |
+| `docs/` | Webseite (GitHub Pages) |
+
+## English
+
+AudioExtract is a tiny macOS floating-dot app: drop one or more videos onto the dot and the audio track is saved right next to each video as `<name>_audio.<ext>` (M4A, MP3, WAV, AIFF or FLAC; click the dot to choose). Download the [DMG](https://github.com/marcokister/AudioExtract/releases/latest/download/AudioExtract.dmg), move AudioExtract to Applications and, on first launch, allow it under *System Settings › Privacy & Security › Open Anyway* (the app is free and not notarized). Requires macOS 13 or later, Apple Silicon or Intel.
 
 ## Lizenz
 
